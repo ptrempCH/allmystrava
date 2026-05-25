@@ -1,49 +1,327 @@
+/* Core Design Tokens and Base Styles */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-brand: #FC5200; /* Strava Orange */
+  --color-brand-hover: #E04800;
+  --color-brand-subtle: rgba(252, 82, 0, 0.15);
+  
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+  
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --max-width-content: 1200px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Default to Dark Theme (Cyber-Purist feel) */
+:root {
+  --color-bg: #09090b;
+  --color-text: #f8fafc;
+  --color-text-subtle: #94a3b8;
+  --color-card-bg: rgba(17, 17, 21, 0.65);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-card-shadow: rgba(0, 0, 0, 0.3);
+  --color-grid-line: rgba(255, 255, 255, 0.05);
+  --color-panel-header: #18181b;
+  --color-divider: rgba(255, 255, 255, 0.08);
+  --color-glow: rgba(252, 82, 0, 0.12);
+  --color-bg-mesh: radial-gradient(at 0% 0%, rgba(252, 82, 0, 0.08) 0px, transparent 50%),
+                    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
+  color-scheme: dark;
 }
 
-html {
-  height: 100%;
+/* Bright Mode Override */
+html[data-theme="light"] {
+  --color-bg: #f8fafc;
+  --color-text: #0f172a;
+  --color-text-subtle: #475569;
+  --color-card-bg: rgba(255, 255, 255, 0.75);
+  --color-card-border: rgba(15, 23, 42, 0.08);
+  --color-card-shadow: rgba(0, 0, 0, 0.03);
+  --color-grid-line: rgba(15, 23, 42, 0.05);
+  --color-panel-header: #f1f5f9;
+  --color-divider: rgba(15, 23, 42, 0.08);
+  --color-glow: rgba(252, 82, 0, 0.05);
+  --color-bg-mesh: radial-gradient(at 0% 0%, rgba(252, 82, 0, 0.05) 0px, transparent 50%),
+                    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.03) 0px, transparent 50%);
+  color-scheme: light;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body {
+html, body {
+  width: 100%;
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  background-image: var(--color-bg-mesh);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+h1 { font-size: clamp(2rem, 1rem + 4vw, 3.5rem); text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem); text-wrap: balance; margin-bottom: 1.5rem; }
+h3 { font-size: 1.25rem; }
+p { color: var(--color-text-subtle); font-size: 1rem; text-wrap: pretty; }
+a { color: var(--color-brand); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--color-brand-hover); }
+
+/* UI Layout Containers */
+.container {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.header {
+  border-bottom: 1px solid var(--color-divider);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(var(--color-bg), 0.7);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.5rem;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.logo span {
+  color: var(--color-brand);
+}
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-divider);
+  padding: 2.5rem 0;
+  background: rgba(0,0,0,0.1);
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* Glassmorphism Cards */
+.card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 4px 30px var(--color-card-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1.75rem;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  overflow: hidden;
+}
+.card:hover {
+  border-color: rgba(252, 82, 0, 0.3);
+  box-shadow: 0 10px 40px var(--color-glow);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--color-brand);
+  color: #ffffff !important;
+}
+.btn-primary:hover {
+  background-color: var(--color-brand-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-card-border);
+}
+.btn-secondary:hover {
+  background-color: var(--color-panel-header);
+  border-color: var(--color-text-subtle);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-card-border);
+  border-radius: var(--border-radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-subtle);
+}
+
+/* Theme Toggle Button Style */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--color-card-border);
+  color: var(--color-text);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.theme-toggle:hover {
+  background-color: var(--color-panel-header);
+  border-color: var(--color-brand);
+}
+
+/* Grid systems & layout helpers */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.grid-2 { grid-template-columns: 1fr; }
+.grid-3 { grid-template-columns: 1fr; }
+.grid-4 { grid-template-columns: 1fr; }
+
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Table styles for purists */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-card-border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.table th, .table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.table th {
+  background-color: var(--color-panel-header);
+  font-weight: 600;
+  color: var(--color-text);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(252, 82, 0, 0.02);
+}
+
+.table-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Custom Micro visualization / Bar chart helper inside tables */
+.bar-track {
+  width: 100%;
+  background: var(--color-card-border);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+}
+.bar-fill {
+  background: var(--color-brand);
+  height: 100%;
+  border-radius: 3px;
+  transition: width var(--transition-slow);
+}
+
+.athlete-name {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .athlete-name {
+    display: inline;
   }
 }
